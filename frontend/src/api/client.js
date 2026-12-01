@@ -8,7 +8,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 30000,
+  timeout: 75000,
 });
 
 api.interceptors.request.use(
@@ -47,7 +47,7 @@ api.interceptors.response.use(
         }
       }
     } else if (error.request) {
-      message = 'Cannot connect to backend server. Ensure Spring Boot is running on port 8080 or live API is active.';
+      message = 'Backend server is waking up or unreachable. Please wait 20–30 seconds and try again.';
     }
 
     const customError = new Error(message);
