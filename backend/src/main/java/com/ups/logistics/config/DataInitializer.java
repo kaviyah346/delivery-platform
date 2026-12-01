@@ -2,17 +2,22 @@ package com.ups.logistics.config;
 
 import com.ups.logistics.entity.DeliveryOrder;
 import com.ups.logistics.entity.DeliveryRoute;
+import com.ups.logistics.entity.User;
 import com.ups.logistics.entity.Vehicle;
+import com.ups.logistics.enums.AuthProvider;
 import com.ups.logistics.enums.OrderStatus;
 import com.ups.logistics.enums.Priority;
 import com.ups.logistics.enums.RouteStatus;
 import com.ups.logistics.enums.VehicleStatus;
 import com.ups.logistics.repository.DeliveryOrderRepository;
 import com.ups.logistics.repository.DeliveryRouteRepository;
+import com.ups.logistics.repository.UserRepository;
 import com.ups.logistics.repository.VehicleRepository;
+import com.ups.logistics.service.impl.AuthServiceImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,18 +33,36 @@ public class DataInitializer implements CommandLineRunner {
     private final VehicleRepository vehicleRepository;
     private final DeliveryRouteRepository routeRepository;
     private final DeliveryOrderRepository orderRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(VehicleRepository vehicleRepository,
                            DeliveryRouteRepository routeRepository,
-                           DeliveryOrderRepository orderRepository) {
+                           DeliveryOrderRepository orderRepository,
+                           UserRepository userRepository,
+                           PasswordEncoder passwordEncoder) {
         this.vehicleRepository = vehicleRepository;
         this.routeRepository = routeRepository;
         this.orderRepository = orderRepository;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     @Transactional
     public void run(String... args) {
+        if (!userRepository.existsByEmail(AuthServiceImpl.DEMO_EMAIL)) {
+            logger.info("Seeding default demo dispatcher account...");
+            User demoDispatcher = new User(
+                    "Demo Dispatcher",
+                    AuthServiceImpl.DEMO_EMAIL,
+                    passwordEncoder.encode("demo1234"),
+                    "DISPATCHER",
+                    AuthProvider.LOCAL
+            );
+            userRepository.save(demoDispatcher);
+        }
+
         if (vehicleRepository.count() == 0) {
             logger.info("Seeding initial fleet vehicles...");
             Vehicle v1 = new Vehicle("V-101", "Freightliner Custom Chassis MT45", 1500.0, 0.0, VehicleStatus.AVAILABLE, "Marcus Reed", "+1-404-555-0144");

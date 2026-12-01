@@ -1,7 +1,17 @@
 import React from 'react';
-import { Menu, Plus, RefreshCw, Shield, Bell } from 'lucide-react';
+import { Menu, Plus, RefreshCw, LogOut } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, onRefresh, isRefreshing }) {
+  const { user, logout } = useAuth();
+
+  const getInitials = (name) => {
+    if (!name) return 'DS';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-ups-gray-border px-4 sm:px-6 py-3.5 shadow-sm">
       <div className="flex items-center justify-between gap-4">
@@ -55,19 +65,37 @@ export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, 
             </button>
           )}
 
-          {/* User profile avatar */}
+          {/* User profile avatar & Logout */}
           <div className="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-ups-gray-border">
-            <div className="w-8 h-8 rounded-full bg-ups-brown text-ups-gold font-bold text-xs flex items-center justify-center border border-ups-gold">
-              DS
-            </div>
+            {user?.pictureUrl ? (
+              <img
+                src={user.pictureUrl}
+                alt={user.name || 'User'}
+                referrerPolicy="no-referrer"
+                className="w-8 h-8 rounded-full object-cover border border-ups-gold"
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-ups-brown text-ups-gold font-bold text-xs flex items-center justify-center border border-ups-gold">
+                {getInitials(user?.name)}
+              </div>
+            )}
             <div className="hidden md:flex flex-col">
               <span className="text-xs font-semibold text-ups-text-dark leading-tight">
-                Dispatcher
+                {user?.name || 'Dispatcher'}
               </span>
               <span className="text-[10px] text-ups-text-muted">
-                Operations Center
+                {user?.authProvider === 'GOOGLE' ? 'Google Account' : 'Operations Center'}
               </span>
             </div>
+            <button
+              type="button"
+              onClick={logout}
+              title="Sign Out"
+              aria-label="Sign Out"
+              className="p-1.5 rounded-lg text-ups-text-muted hover:text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

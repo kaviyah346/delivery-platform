@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import DashboardPage from './pages/DashboardPage';
 import OrdersPage from './pages/OrdersPage';
@@ -7,12 +7,15 @@ import FleetPage from './pages/FleetPage';
 import RoutesPage from './pages/RoutesPage';
 import TrackingPage from './pages/TrackingPage';
 import ChatbotPage from './pages/ChatbotPage';
+import LoginPage from './pages/LoginPage';
 import ChatbotDrawer from './components/chatbot/ChatbotDrawer';
 import Toast from './components/common/Toast';
+import LoadingSpinner from './components/common/LoadingSpinner';
 import OrderFormModal from './components/orders/OrderFormModal';
 import { orderApi } from './api/orderApi';
+import { AuthProvider, useAuth } from './context/AuthContext';
 
-function AppContent() {
+function ProtectedShell() {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -112,22 +115,23 @@ function AppContent() {
       onRefresh={handleDataChange}
     >
       <Routes>
-        <Route 
-          path="/" 
-          element={<DashboardPage onNewOrderClick={() => setQuickAddOpen(true)} toastRefreshTrigger={refreshTrigger} />} 
+        <Route
+          path="/"
+          element={<DashboardPage onNewOrderClick={() => setQuickAddOpen(true)} toastRefreshTrigger={refreshTrigger} />}
         />
-        <Route 
-          path="/dashboard" 
-          element={<DashboardPage onNewOrderClick={() => setQuickAddOpen(true)} toastRefreshTrigger={refreshTrigger} />} 
+        <Route
+          path="/dashboard"
+          element={<DashboardPage onNewOrderClick={() => setQuickAddOpen(true)} toastRefreshTrigger={refreshTrigger} />}
         />
-        <Route 
-          path="/orders" 
-          element={<OrdersPage showToast={showToast} onDataChange={handleDataChange} />} 
+        <Route
+          path="/orders"
+          element={<OrdersPage showToast={showToast} onDataChange={handleDataChange} />}
         />
         <Route path="/fleet" element={<FleetPage />} />
         <Route path="/routes" element={<RoutesPage />} />
         <Route path="/reports" element={<TrackingPage />} />
         <Route path="/chatbot" element={<ChatbotPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       {/* Global Toast */}
@@ -148,10 +152,37 @@ function AppContent() {
   );
 }
 
+function AppRoutes() {
+  const { isAuthenticated, initializing } = useAuth();
+
+  if (initializing) {
+    return (
+      <div className="min-h-screen bg-ups-gray-bg flex items-center justify-center">
+        <LoadingSpinner message="Verifying dispatcher session..." />
+      </div>
+    );
+  }
+
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />}
+      />
+      <Route
+        path="/*"
+        element={isAuthenticated ? <ProtectedShell /> : <Navigate to="/login" replace />}
+      />
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
