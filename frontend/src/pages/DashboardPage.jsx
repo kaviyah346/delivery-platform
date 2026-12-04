@@ -14,8 +14,7 @@ import {
   ArrowRight,
   TrendingUp,
   Scale,
-  Plus,
-  RefreshCw
+  Plus
 } from 'lucide-react';
 import { 
   PieChart, 
@@ -107,14 +106,6 @@ export default function DashboardPage({ onNewOrderClick, toastRefreshTrigger }) 
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={fetchStats}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ups-brown bg-ups-gray-bg hover:bg-ups-gray-hover rounded-lg border border-ups-gray-border transition-colors"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Sync Metrics
-          </button>
           <button
             type="button"
             onClick={() => navigate('/orders')}
