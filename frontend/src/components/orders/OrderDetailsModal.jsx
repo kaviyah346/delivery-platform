@@ -138,7 +138,7 @@ export default function OrderDetailsModal({ isOpen, onClose, order, onEdit }) {
             </div>
           ) : (
             <p className="text-xs text-ups-text-muted italic">
-              No vehicle allocated yet. Ready to be scheduled in the Fleet & Capacity Management module.
+              No vehicle allocated yet. Ready to be scheduled in the Fleet & Capacity page.
             </p>
           )}
         </div>
@@ -157,7 +157,7 @@ export default function OrderDetailsModal({ isOpen, onClose, order, onEdit }) {
         <div className="pt-4 border-t border-ups-gray-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ups-text-muted">
           <div className="flex items-center gap-2">
             <Clock className="w-3.5 h-3.5" />
-            <span>Persisted in PostgreSQL database (Record ID: #{order.id})</span>
+            <span>Order Reference: #{order.id}</span>
           </div>
 
           <div className="flex items-center gap-2">

@@ -47,7 +47,7 @@ api.interceptors.response.use(
         }
       }
     } else if (error.request) {
-      message = 'Backend server is waking up or unreachable. Please wait 20–30 seconds and try again.';
+      message = 'Service is temporarily starting up or unreachable. Please wait 20–30 seconds and try again.';
     }
 
     const customError = new Error(message);

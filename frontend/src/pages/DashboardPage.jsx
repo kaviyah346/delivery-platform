@@ -64,7 +64,7 @@ export default function DashboardPage({ onNewOrderClick, toastRefreshTrigger }) 
     return (
       <div className="p-6 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-center">
         <AlertCircle className="w-8 h-8 mx-auto mb-2 text-rose-600" />
-        <h3 className="font-bold text-base">Backend Connection Error</h3>
+        <h3 className="font-bold text-base">Connection Error</h3>
         <p className="text-xs text-rose-600 mt-1 mb-4">{error}</p>
         <button
           type="button"
@@ -103,7 +103,7 @@ export default function DashboardPage({ onNewOrderClick, toastRefreshTrigger }) 
             <h2 className="text-lg font-bold text-ups-brown">Operations Control Center</h2>
           </div>
           <p className="text-xs text-ups-text-muted mt-0.5">
-            Real-time delivery logistics and vehicle capacity monitoring powered by PostgreSQL.
+            Live delivery logistics and vehicle capacity monitoring.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -315,7 +315,7 @@ export default function DashboardPage({ onNewOrderClick, toastRefreshTrigger }) 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="text-base font-bold text-ups-brown">Recent Delivery Orders</h3>
-            <p className="text-xs text-ups-text-muted">Latest shipments processed and persisted in the database</p>
+            <p className="text-xs text-ups-text-muted">Latest shipments in the dispatch queue</p>
           </div>
           <button
             type="button"

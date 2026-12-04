@@ -106,10 +106,6 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 my-10 lg:my-0 space-y-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-ups-gold text-xs font-semibold border border-ups-gold/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            JWT Secured Dispatch Operations
-          </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
             Delivery Route & Vehicle Capacity Management Platform
           </h2>
@@ -130,7 +126,7 @@ export default function LoginPage() {
             <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
               <div className="flex items-center gap-2 text-ups-gold text-xs font-semibold mb-1">
                 <Sparkles className="w-4 h-4" />
-                AI Logistics Assistant
+                Dispatch Assistant
               </div>
               <p className="text-xs text-gray-300">
                 Instant tracking, route audits, and capacity matching.
@@ -140,7 +136,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 text-xs text-gray-400">
-          Secured with Stateless JWT & Google OAuth 2.0
+          © 2026 Logistics System · Fleet & Route Operations
         </div>
       </div>
 
@@ -328,12 +324,12 @@ export default function LoginPage() {
               {demoLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Signing in Demo Dispatcher...</span>
+                  <span>Signing in...</span>
                 </>
               ) : (
                 <>
                   <ShieldCheck className="w-4 h-4" />
-                  <span>1-Click Demo Dispatcher Access</span>
+                  <span>Demo Account Sign-In</span>
                 </>
               )}
             </button>

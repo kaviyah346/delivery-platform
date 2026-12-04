@@ -82,7 +82,7 @@ export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: control
         ...prev,
         {
           sender: 'bot',
-          text: "⚠️ Failed to connect to dispatcher assistant service. Ensure backend is running.",
+          text: "⚠️ Unable to connect right now. Please try again in a moment.",
           suggestions: ['Show fleet status'],
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
@@ -233,7 +233,7 @@ export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: control
             {loading && (
               <div className="flex items-center gap-2 text-gray-400 text-xs italic bg-white p-2.5 rounded-xl border border-gray-100 max-w-[60%]">
                 <Sparkles className="w-3.5 h-3.5 text-ups-gold animate-spin" />
-                <span>Dispatcher evaluating database...</span>
+                <span>Checking fleet & order status...</span>
               </div>
             )}
             <div ref={messagesEndRef} />

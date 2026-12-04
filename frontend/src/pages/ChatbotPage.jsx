@@ -10,17 +10,17 @@ export default function ChatbotPage() {
         <div>
           <div className="flex items-center gap-2 text-ups-gold font-bold text-xs uppercase tracking-wider mb-1">
             <Sparkles className="w-4 h-4" />
-            AI Logistics Dispatcher & Natural Language Assistant
+            Dispatch Assistant
           </div>
-          <h2 className="text-xl font-bold">Automated Fleet & Order Intelligence</h2>
+          <h2 className="text-xl font-bold">Fleet & Order Support</h2>
           <p className="text-xs text-gray-300 max-w-xl mt-1 leading-relaxed">
-            Query real-time parcel statuses, vehicle payload capacities, active routes, and automated allocation suggestions in natural language.
+            Ask about parcel statuses, vehicle payload capacities, active routes, and allocation recommendations.
           </p>
         </div>
 
         <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20 text-xs">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <span className="font-semibold text-white">Capacity Safety Guard Active</span>
+          <span className="font-semibold text-white">Capacity Checks Enabled</span>
         </div>
       </div>
 

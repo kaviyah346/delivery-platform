@@ -85,7 +85,7 @@ export default function Sidebar({ isOpen, onClose }) {
         {/* Navigation Items */}
         <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
           <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-            Core Modules
+            Navigation
           </div>
 
           {navItems.map((item) => (
@@ -133,10 +133,10 @@ export default function Sidebar({ isOpen, onClose }) {
         <div className="p-4 border-t border-white/10 bg-ups-brown-dark/30 text-xs">
           <div className="flex items-center gap-2 text-gray-300 mb-1">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-medium text-white">PostgreSQL Connected</span>
+            <span className="font-medium text-white">System Online</span>
           </div>
           <p className="text-[11px] text-gray-400">
-            Database Status: <span className="font-semibold text-emerald-400">Active & Synced</span>
+            Dispatch Services: <span className="font-semibold text-emerald-400">Active & Synced</span>
           </p>
         </div>
       </aside>

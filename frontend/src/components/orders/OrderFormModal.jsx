@@ -187,9 +187,6 @@ export default function OrderFormModal({
               )}
             </span>
           </div>
-          <span className="text-[11px] text-amber-800 font-semibold uppercase tracking-wider">
-            PostgreSQL Synchronized
-          </span>
         </div>
 
         {/* Customer Information Row */}

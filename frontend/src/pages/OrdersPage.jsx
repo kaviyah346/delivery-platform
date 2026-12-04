@@ -82,7 +82,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
         showToast({
           type: 'success',
           title: 'Order Created',
-          message: `Delivery order ${res.data.orderId} registered in PostgreSQL.`,
+          message: `Delivery order ${res.data.orderId} created successfully.`,
         });
       }
 
@@ -113,7 +113,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
       showToast({
         type: 'success',
         title: 'Order Deleted',
-        message: `Order ${selectedOrder.orderId} deleted from database.`,
+        message: `Order ${selectedOrder.orderId} deleted successfully.`,
       });
       setIsDeleteOpen(false);
       setSelectedOrder(null);
@@ -216,7 +216,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
 
       {/* Order List Table */}
       {loading && orders.length === 0 ? (
-        <LoadingSpinner message="Fetching delivery orders from PostgreSQL..." />
+        <LoadingSpinner message="Loading delivery orders..." />
       ) : orders.length > 0 ? (
         <OrderTable
           orders={orders}
@@ -230,7 +230,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
           description={
             search || statusFilter !== 'ALL' || priorityFilter !== 'ALL'
               ? 'No orders matched your current search and filter criteria.'
-              : 'There are currently no orders in the database. Add your first delivery order to begin.'
+              : 'No delivery orders yet. Add your first delivery order to begin.'
           }
           onAction={openCreateModal}
           actionText="Create New Order"
@@ -272,7 +272,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
         }}
         onConfirm={handleDeleteConfirm}
         title="Confirm Order Deletion"
-        message={`Are you sure you want to permanently delete delivery order ${selectedOrder?.orderId ? selectedOrder.orderId.replace(/^UPS-/, '') : ''} for customer "${selectedOrder?.customerName}"? This action will remove the record from PostgreSQL.`}
+        message={`Are you sure you want to permanently delete delivery order ${selectedOrder?.orderId ? selectedOrder.orderId.replace(/^UPS-/, '') : ''} for customer "${selectedOrder?.customerName}"? This action cannot be undone.`}
         confirmText="Permanently Delete"
         confirmLoading={deleteSubmitting}
         danger={true}
