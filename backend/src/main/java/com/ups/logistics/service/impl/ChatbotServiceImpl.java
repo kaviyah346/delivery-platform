@@ -151,7 +151,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         Optional<DeliveryOrder> opt = orderRepository.findByOrderId(orderId);
         if (opt.isEmpty()) {
             return new ChatbotResponse(
-                    "❌ No delivery order found with ID **" + orderId + "**. Please verify the order number (e.g. `ORD-1001`, `ORD-1002`).",
+                    "No delivery order found with ID **" + orderId + "**. Please verify the order number (e.g. `ORD-1001`, `ORD-1002`).",
                     "ORDER_NOT_FOUND",
                     Collections.emptyMap(),
                     List.of("Show fleet status", "List pending orders", "Check active routes")
@@ -168,7 +168,7 @@ public class ChatbotServiceImpl implements ChatbotService {
                 : "Direct dispatch corridor";
 
         String reply = String.format(
-                "📦 **Order Details for %s**:\n\n" +
+                "**Order Details for %s**:\n\n" +
                 "• **Status**: `%s`\n" +
                 "• **Customer**: %s (%s)\n" +
                 "• **Pickup**: %s\n" +
@@ -208,7 +208,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         Optional<Vehicle> opt = vehicleRepository.findByVehicleNumber(vehicleNum);
         if (opt.isEmpty()) {
             return new ChatbotResponse(
-                    "❌ Vehicle **" + vehicleNum + "** was not found in the fleet registry. Try `V-101`, `V-102`, etc.",
+                    "Vehicle **" + vehicleNum + "** was not found in the fleet registry. Try `V-101`, `V-102`, etc.",
                     "VEHICLE_NOT_FOUND",
                     Collections.emptyMap(),
                     List.of("Show fleet status", "Find vehicle for 200kg")
@@ -220,7 +220,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         double util = v.getMaxCapacityKg() > 0 ? (v.getCurrentLoadKg() / v.getMaxCapacityKg()) * 100.0 : 0.0;
 
         String reply = String.format(
-                "🚚 **Vehicle Status: %s**\n\n" +
+                "**Vehicle Status: %s**\n\n" +
                 "• **Model**: %s\n" +
                 "• **Status**: `%s`\n" +
                 "• **Driver**: %s (%s)\n" +
@@ -258,7 +258,7 @@ public class ChatbotServiceImpl implements ChatbotService {
 
         if (available.isEmpty()) {
             return new ChatbotResponse(
-                    String.format("⚠️ **No single vehicle currently has %.1f kg of free capacity.**\n\n" +
+                    String.format("**No single vehicle currently has %.1f kg of free capacity.**\n\n" +
                             "All active vehicles are either occupied near limits or in maintenance. " +
                             "Consider splitting the shipment or completing active in-transit routes.", weight),
                     "CAPACITY_EXCEEDED",
@@ -268,7 +268,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("✅ **Found %d vehicle(s) capable of carrying %.1f kg safely:**\n\n", available.size(), weight));
+        sb.append(String.format("**Found %d vehicle(s) capable of carrying %.1f kg safely:**\n\n", available.size(), weight));
         for (Vehicle v : available) {
             double free = v.getMaxCapacityKg() - v.getCurrentLoadKg();
             sb.append(String.format("• **%s** (%s) — Free: **%.1f kg** | Driver: %s\n",
@@ -294,7 +294,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         double util = (totalMax != null && totalMax > 0) ? ((totalLoad != null ? totalLoad : 0.0) / totalMax) * 100.0 : 0.0;
 
         String reply = String.format(
-                "📊 **Fleet & Capacity Summary**:\n\n" +
+                "**Fleet & Capacity Summary**:\n\n" +
                 "• **Total Fleet Size**: %d carriers\n" +
                 "• **Active/Available**: %d | **Occupied**: %d | **Maintenance**: %d\n" +
                 "• **Total Fleet Capacity**: %.1f kg\n" +
@@ -320,7 +320,7 @@ public class ChatbotServiceImpl implements ChatbotService {
     private ChatbotResponse handleRoutesOverview() {
         List<DeliveryRoute> routes = routeRepository.findAll();
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("🗺️ **Logistics Route Network (%d routes configured)**:\n\n", routes.size()));
+        sb.append(String.format("**Logistics Route Network (%d routes configured)**:\n\n", routes.size()));
 
         for (DeliveryRoute r : routes) {
             String vNum = r.getVehicle() != null ? r.getVehicle().getVehicleNumber() : "No vehicle";
@@ -345,7 +345,7 @@ public class ChatbotServiceImpl implements ChatbotService {
         double totalPendingWeight = pending.stream().mapToDouble(DeliveryOrder::getPackageWeight).sum();
 
         String reply = String.format(
-                "📋 **Order Allocation Status**:\n\n" +
+                "**Order Allocation Status**:\n\n" +
                 "• **Pending Orders**: %d shipments (%.1f kg total payload)\n" +
                 "• **Unassigned to Carriers**: %d shipments\n\n" +
                 "You can use the automated capacity matching engine on the Route Planning page to allocate these shipments without exceeding any vehicle payload limits.",
@@ -369,7 +369,7 @@ public class ChatbotServiceImpl implements ChatbotService {
 
         if (overloaded.isEmpty()) {
             return new ChatbotResponse(
-                    "🛡️ **Zero Overload Violations Active!**\n\n" +
+                    "**Zero Overload Violations Active!**\n\n" +
                     "All vehicles in the fleet are operating safely within their certified payload limits. " +
                     "The system enforces strict real-time mathematical validation on every order assignment.",
                     "OVERLOAD_SAFE",
@@ -378,7 +378,7 @@ public class ChatbotServiceImpl implements ChatbotService {
             );
         } else {
             return new ChatbotResponse(
-                    "⚠️ Alert: " + overloaded.size() + " vehicle(s) exceeded weight limits!",
+                    "Alert: " + overloaded.size() + " vehicle(s) exceeded weight limits!",
                     "OVERLOAD_ALERT",
                     Collections.singletonMap("violations", overloaded.size()),
                     List.of("Show fleet status")
@@ -388,8 +388,8 @@ public class ChatbotServiceImpl implements ChatbotService {
 
     private ChatbotResponse handleIrrelevantQuery(String originalMsg) {
         return new ChatbotResponse(
-                "🤖 I'm your **AI Logistics Dispatch Assistant** — I'm specialized in delivery operations only.\n\n" +
-                "I couldn't process: *\"" + originalMsg + "\"*\n\n" +
+                "I'm your **AI Logistics Dispatch Assistant** — I'm specialized in delivery operations only.\n\n" +
+                "I couldn't process: \"" + originalMsg + "\"\n\n" +
                 "Here's what I **can** help you with:\n" +
                 "• **Track orders**: `Track ORD-1001` or `Where is ORD-1002?`\n" +
                 "• **Inspect fleet**: `Show fleet status` or `Check vehicle V-101`\n" +
@@ -405,7 +405,7 @@ public class ChatbotServiceImpl implements ChatbotService {
 
     private ChatbotResponse handleGeneralGuidance() {
         return new ChatbotResponse(
-                "👋 Hello! I am your **AI Logistics Dispatch Assistant** for the Delivery Route and Vehicle Capacity Management Platform.\n\n" +
+                "Hello! I am your **AI Logistics Dispatch Assistant** for the Delivery Route and Vehicle Capacity Management Platform.\n\n" +
                 "You can ask me to:\n" +
                 "• **Track orders**: `Track ORD-1001` or `Where is ORD-1002?`\n" +
                 "• **Inspect fleet**: `Show fleet status` or `Check vehicle V-101`\n" +

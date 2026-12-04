@@ -8,8 +8,7 @@ import {
   Maximize2, 
   Sparkles, 
   MessageSquare,
-  ShieldCheck,
-  RotateCcw
+  ShieldCheck
 } from 'lucide-react';
 
 export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: controlledClose, isFloating = true }) {
@@ -20,7 +19,7 @@ export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: control
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "👋 Hello Dispatcher! I am your **AI Logistics Dispatch Assistant**.\n\nYou can ask me to track parcels (e.g. `Track ORD-1001`), evaluate fleet capacity (e.g. `Can we carry 250kg?`), or inspect transit routes.",
+      text: "Hello Dispatcher! I am your **AI Logistics Dispatch Assistant**.\n\nYou can ask me to track parcels (e.g. `Track ORD-1001`), evaluate fleet capacity (e.g. `Can we carry 250kg?`), or inspect transit routes.",
       suggestions: [
         'Show fleet status',
         'Track ORD-1001',
@@ -82,7 +81,7 @@ export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: control
         ...prev,
         {
           sender: 'bot',
-          text: "⚠️ Unable to connect right now. Please try again in a moment.",
+          text: "Unable to connect right now. Please try again in a moment.",
           suggestions: ['Show fleet status'],
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
@@ -177,23 +176,16 @@ export default function ChatbotDrawer({ isOpen: controlledOpen, onClose: control
               </div>
             </div>
 
-            <div className="flex items-center gap-1 text-gray-300">
-              <button
-                onClick={() => setMessages([messages[0]])}
-                title="Reset conversation"
-                className="p-1 hover:text-white rounded hover:bg-white/10 transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
-              {isFloating && (
+            {isFloating && (
+              <div className="flex items-center gap-1 text-gray-300">
                 <button
                   onClick={() => setIsOpen(false)}
                   className="p-1 hover:text-white rounded hover:bg-white/10 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Messages Area */}
