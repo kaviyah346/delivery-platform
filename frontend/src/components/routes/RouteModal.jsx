@@ -21,7 +21,6 @@ import {
   Trash2,
   ArrowUp,
   ArrowDown,
-  Sparkles,
   Crosshair,
   AlertTriangle,
   CheckCircle2,
@@ -631,7 +630,7 @@ export default function RouteModal({ isOpen, onClose, onSave, route, isSaving })
                       {optimizing ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
                       ) : (
-                        <Sparkles className="w-3 h-3" />
+                        <Route className="w-3 h-3" />
                       )}
                       {optimizing ? 'Optimizing...' : 'Optimize Shortest Path'}
                     </button>

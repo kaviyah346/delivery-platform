@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Plus, RefreshCw, LogOut } from 'lucide-react';
+import { Menu, Plus, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, onRefresh, isRefreshing }) {
@@ -39,19 +39,6 @@ export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, 
 
         {/* Right: Actions and User Status */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Refresh button */}
-          {onRefresh && (
-            <button
-              type="button"
-              onClick={onRefresh}
-              disabled={isRefreshing}
-              title="Refresh Data"
-              className="p-2 rounded-lg border border-ups-gray-border text-ups-text-muted hover:text-ups-brown hover:bg-ups-gray-bg transition-colors disabled:opacity-50"
-            >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-ups-gold' : ''}`} />
-            </button>
-          )}
-
           {/* New Delivery Order CTA */}
           {onNewOrderClick && (
             <button

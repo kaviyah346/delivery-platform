@@ -128,17 +128,6 @@ export default function Sidebar({ isOpen, onClose }) {
             </NavLink>
           ))}
         </nav>
-
-        {/* Footer info */}
-        <div className="p-4 border-t border-white/10 bg-ups-brown-dark/30 text-xs">
-          <div className="flex items-center gap-2 text-gray-300 mb-1">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-medium text-white">System Online</span>
-          </div>
-          <p className="text-[11px] text-gray-400">
-            Dispatch Services: <span className="font-semibold text-emerald-400">Active & Synced</span>
-          </p>
-        </div>
       </aside>
     </>
   );

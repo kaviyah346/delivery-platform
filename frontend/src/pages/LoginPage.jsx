@@ -135,9 +135,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative z-10 text-xs text-gray-400">
-          © 2026 Logistics System · Fleet & Route Operations
-        </div>
+        <div className="relative z-10" />
       </div>
 
       {/* Right Auth Card */}
