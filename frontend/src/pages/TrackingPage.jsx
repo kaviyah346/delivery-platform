@@ -300,15 +300,9 @@ export default function TrackingPage() {
 
       {/* Fleet Capacity vs Current Load Chart */}
       <div className="bg-white p-5 rounded-xl border border-ups-gray-border shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="font-bold text-ups-brown text-base">Fleet Payload & Capacity Distribution</h3>
-            <p className="text-xs text-gray-400 mt-0.5">Real-time load allocation versus certified maximum payload per vehicle</p>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Zero Overload Enforced
-          </div>
+        <div className="mb-4">
+          <h3 className="font-bold text-ups-brown text-base">Fleet Payload & Capacity Distribution</h3>
+          <p className="text-xs text-gray-400 mt-0.5">Real-time load allocation versus certified maximum payload per vehicle</p>
         </div>
 
         <div className="h-64 w-full">

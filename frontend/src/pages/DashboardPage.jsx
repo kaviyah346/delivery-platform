@@ -97,10 +97,7 @@ export default function DashboardPage({ onNewOrderClick, toastRefreshTrigger }) 
       {/* Top Banner / Quick Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-ups-gray-border shadow-sm">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <h2 className="text-lg font-bold text-ups-brown">Operations Control Center</h2>
-          </div>
+          <h2 className="text-lg font-bold text-ups-brown">Operations Control Center</h2>
           <p className="text-xs text-ups-text-muted mt-0.5">
             Live delivery logistics and vehicle capacity monitoring.
           </p>
