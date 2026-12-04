@@ -30,6 +30,12 @@ public class RouteRequest {
 
     private List<Long> orderIds;
 
+    private Double originLat;
+    private Double originLng;
+    private Double destinationLat;
+    private Double destinationLng;
+    private String waypointsJson;
+
     public RouteRequest() {
     }
 
@@ -95,5 +101,45 @@ public class RouteRequest {
 
     public void setOrderIds(List<Long> orderIds) {
         this.orderIds = orderIds;
+    }
+
+    public Double getOriginLat() {
+        return originLat;
+    }
+
+    public void setOriginLat(Double originLat) {
+        this.originLat = originLat;
+    }
+
+    public Double getOriginLng() {
+        return originLng;
+    }
+
+    public void setOriginLng(Double originLng) {
+        this.originLng = originLng;
+    }
+
+    public Double getDestinationLat() {
+        return destinationLat;
+    }
+
+    public void setDestinationLat(Double destinationLat) {
+        this.destinationLat = destinationLat;
+    }
+
+    public Double getDestinationLng() {
+        return destinationLng;
+    }
+
+    public void setDestinationLng(Double destinationLng) {
+        this.destinationLng = destinationLng;
+    }
+
+    public String getWaypointsJson() {
+        return waypointsJson;
+    }
+
+    public void setWaypointsJson(String waypointsJson) {
+        this.waypointsJson = waypointsJson;
     }
 }

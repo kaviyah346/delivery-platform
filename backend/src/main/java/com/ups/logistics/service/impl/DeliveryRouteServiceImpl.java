@@ -91,6 +91,11 @@ public class DeliveryRouteServiceImpl implements DeliveryRouteService {
         route.setTotalDistanceKm(request.getTotalDistanceKm());
         route.setEstimatedDurationHours(request.getEstimatedDurationHours());
         route.setStatus(request.getStatus() != null ? request.getStatus() : RouteStatus.PLANNED);
+        route.setOriginLat(request.getOriginLat());
+        route.setOriginLng(request.getOriginLng());
+        route.setDestinationLat(request.getDestinationLat());
+        route.setDestinationLng(request.getDestinationLng());
+        route.setWaypointsJson(request.getWaypointsJson());
 
         if (request.getVehicleId() != null) {
             Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
@@ -102,7 +107,7 @@ public class DeliveryRouteServiceImpl implements DeliveryRouteService {
 
         // Assign orders if provided
         if (request.getOrderIds() != null && !request.getOrderIds().isEmpty()) {
-            assignOrdersToRoute(savedRoute.getId(), new RouteAssignmentRequest(request.getOrderIds()));
+            return assignOrdersToRoute(savedRoute.getId(), new RouteAssignmentRequest(request.getOrderIds()));
         }
 
         return mapToResponse(savedRoute);
@@ -128,6 +133,21 @@ public class DeliveryRouteServiceImpl implements DeliveryRouteService {
         if (request.getStatus() != null) {
             route.setStatus(request.getStatus());
         }
+        if (request.getOriginLat() != null) {
+            route.setOriginLat(request.getOriginLat());
+        }
+        if (request.getOriginLng() != null) {
+            route.setOriginLng(request.getOriginLng());
+        }
+        if (request.getDestinationLat() != null) {
+            route.setDestinationLat(request.getDestinationLat());
+        }
+        if (request.getDestinationLng() != null) {
+            route.setDestinationLng(request.getDestinationLng());
+        }
+        if (request.getWaypointsJson() != null) {
+            route.setWaypointsJson(request.getWaypointsJson());
+        }
 
         if (request.getVehicleId() != null) {
             Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
@@ -144,6 +164,9 @@ public class DeliveryRouteServiceImpl implements DeliveryRouteService {
         }
 
         DeliveryRoute updated = routeRepository.save(route);
+        if (request.getOrderIds() != null && !request.getOrderIds().isEmpty()) {
+            return assignOrdersToRoute(updated.getId(), new RouteAssignmentRequest(request.getOrderIds()));
+        }
         return mapToResponse(updated);
     }
 
@@ -303,6 +326,11 @@ public class DeliveryRouteServiceImpl implements DeliveryRouteService {
         res.setStatus(route.getStatus());
         res.setCreatedAt(route.getCreatedAt());
         res.setUpdatedAt(route.getUpdatedAt());
+        res.setOriginLat(route.getOriginLat());
+        res.setOriginLng(route.getOriginLng());
+        res.setDestinationLat(route.getDestinationLat());
+        res.setDestinationLng(route.getDestinationLng());
+        res.setWaypointsJson(route.getWaypointsJson());
 
         if (route.getVehicle() != null) {
             Vehicle v = route.getVehicle();

@@ -25,6 +25,11 @@ public class RouteResponse {
     private List<DeliveryOrderResponse> assignedOrders;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private Double originLat;
+    private Double originLng;
+    private Double destinationLat;
+    private Double destinationLng;
+    private String waypointsJson;
 
     public RouteResponse() {
     }
@@ -179,5 +184,45 @@ public class RouteResponse {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Double getOriginLat() {
+        return originLat;
+    }
+
+    public void setOriginLat(Double originLat) {
+        this.originLat = originLat;
+    }
+
+    public Double getOriginLng() {
+        return originLng;
+    }
+
+    public void setOriginLng(Double originLng) {
+        this.originLng = originLng;
+    }
+
+    public Double getDestinationLat() {
+        return destinationLat;
+    }
+
+    public void setDestinationLat(Double destinationLat) {
+        this.destinationLat = destinationLat;
+    }
+
+    public Double getDestinationLng() {
+        return destinationLng;
+    }
+
+    public void setDestinationLng(Double destinationLng) {
+        this.destinationLng = destinationLng;
+    }
+
+    public String getWaypointsJson() {
+        return waypointsJson;
+    }
+
+    public void setWaypointsJson(String waypointsJson) {
+        this.waypointsJson = waypointsJson;
     }
 }

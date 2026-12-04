@@ -358,7 +358,21 @@ export default function RoutesPage() {
 
                     <div className="flex justify-between items-center text-[11px] text-gray-500 pt-1">
                       <span>Assigned Shipments: <strong>{r.assignedOrdersCount} parcels</strong></span>
-                      <span>Route Weight: <strong>{r.totalAssignedWeightKg?.toFixed(1) || 0} kg</strong></span>
+                      <span>
+                        {(() => {
+                          try {
+                            const wps = r.waypointsJson ? JSON.parse(r.waypointsJson) : [];
+                            return Array.isArray(wps) && wps.length > 0 ? (
+                              <span className="text-ups-brown font-semibold mr-2">
+                                {wps.length} stop{wps.length > 1 ? 's' : ''} ·{' '}
+                              </span>
+                            ) : null;
+                          } catch {
+                            return null;
+                          }
+                        })()}
+                        Route Weight: <strong>{r.totalAssignedWeightKg?.toFixed(1) || 0} kg</strong>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -379,10 +393,11 @@ export default function RoutesPage() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => handleOpenEdit(r)}
-                      title="Edit Route"
-                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 transition-colors"
+                      title="Open Route & Map Planner"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded hover:bg-gray-200 text-gray-600 font-semibold transition-colors"
                     >
-                      <Edit2 className="w-3.5 h-3.5" />
+                      <MapPin className="w-3.5 h-3.5 text-ups-brown" />
+                      <span>Map</span>
                     </button>
                     <button
                       onClick={() => {
