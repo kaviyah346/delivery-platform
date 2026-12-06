@@ -2,8 +2,8 @@ import React from 'react';
 import { Menu, Plus, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
-export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, onRefresh, isRefreshing }) {
-  const { user, logout } = useAuth();
+export default function Header({ onMenuClick, onNewOrderClick, title, subtitle }) {
+  const { user, isAdmin, logout } = useAuth();
 
   const getInitials = (name) => {
     if (!name) return 'DS';
@@ -67,9 +67,18 @@ export default function Header({ onMenuClick, onNewOrderClick, title, subtitle, 
               </div>
             )}
             <div className="hidden md:flex flex-col">
-              <span className="text-xs font-semibold text-ups-text-dark leading-tight">
-                {user?.name || 'Dispatcher'}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-ups-text-dark leading-tight">
+                  {user?.name || 'Dispatcher'}
+                </span>
+                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide ${
+                  isAdmin
+                    ? 'bg-ups-brown text-ups-gold'
+                    : 'bg-amber-100 text-ups-brown'
+                }`}>
+                  {isAdmin ? 'Admin' : 'Dispatcher'}
+                </span>
+              </div>
               <span className="text-[10px] text-ups-text-muted">
                 {user?.authProvider === 'GOOGLE' ? 'Google Account' : 'Operations Center'}
               </span>

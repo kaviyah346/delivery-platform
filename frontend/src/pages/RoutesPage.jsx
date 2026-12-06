@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { routeApi } from '../api/routeApi';
+import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { RouteBadge } from '../components/common/Badge';
 import ConfirmDialog from '../components/common/ConfirmDialog';
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 
 export default function RoutesPage() {
+  const { isAdmin } = useAuth();
   const [routes, setRoutes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -249,14 +251,16 @@ export default function RoutesPage() {
             {autoAllocating ? 'Allocating...' : 'Auto-Allocate'}
           </button>
 
-          {/* New Route Button */}
-          <button
-            onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95 whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            New Route
-          </button>
+          {/* New Route Button (Admin only) */}
+          {isAdmin && (
+            <button
+              onClick={handleOpenAdd}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95 whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              New Route
+            </button>
+          )}
         </div>
       </div>
 
@@ -399,16 +403,18 @@ export default function RoutesPage() {
                       <MapPin className="w-3.5 h-3.5 text-ups-brown" />
                       <span>Map</span>
                     </button>
-                    <button
-                      onClick={() => {
-                        setRouteToDelete(r);
-                        setDeleteConfirmOpen(true);
-                      }}
-                      title="Delete Route"
-                      className="p-1.5 rounded hover:bg-rose-100 text-rose-500 transition-colors"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    {isAdmin && (
+                      <button
+                        onClick={() => {
+                          setRouteToDelete(r);
+                          setDeleteConfirmOpen(true);
+                        }}
+                        title="Delete Route"
+                        className="p-1.5 rounded hover:bg-rose-100 text-rose-500 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -424,6 +430,7 @@ export default function RoutesPage() {
         onSave={handleSaveRoute}
         route={selectedRoute}
         isSaving={saving}
+        readOnly={!isAdmin}
       />
 
       {/* Assign Orders to Route Modal */}

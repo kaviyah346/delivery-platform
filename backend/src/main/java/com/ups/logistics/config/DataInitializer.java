@@ -63,6 +63,18 @@ public class DataInitializer implements CommandLineRunner {
             userRepository.save(demoDispatcher);
         }
 
+        if (!userRepository.existsByEmail(AuthServiceImpl.ADMIN_EMAIL)) {
+            logger.info("Seeding default fleet admin account...");
+            User adminUser = new User(
+                    "Fleet Admin",
+                    AuthServiceImpl.ADMIN_EMAIL,
+                    passwordEncoder.encode("admin1234"),
+                    "ADMIN",
+                    AuthProvider.LOCAL
+            );
+            userRepository.save(adminUser);
+        }
+
         if (vehicleRepository.count() == 0) {
             logger.info("Seeding initial fleet vehicles...");
             Vehicle v1 = new Vehicle("V-101", "Freightliner Custom Chassis MT45", 1500.0, 0.0, VehicleStatus.AVAILABLE, "Marcus Reed", "+1-404-555-0144");

@@ -120,14 +120,16 @@ export default function OrderTable({
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onDelete(order)}
-                      title="Delete Order"
-                      className="p-1.5 rounded-lg text-ups-text-muted hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {onDelete && (
+                      <button
+                        type="button"
+                        onClick={() => onDelete(order)}
+                        title="Delete Order"
+                        className="p-1.5 rounded-lg text-ups-text-muted hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>

@@ -119,6 +119,26 @@ class AuthServiceAndJwtTest {
         AuthResponse response = authService.loginDemo();
         assertNotNull(response.getToken());
         assertEquals(AuthServiceImpl.DEMO_EMAIL, jwtService.extractEmail(response.getToken()));
+        assertEquals("DISPATCHER", response.getUser().getRole());
+    }
+
+    @Test
+    void demoAdminLoginIssuesAdminJwt() {
+        User admin = new User(
+                "Fleet Admin",
+                AuthServiceImpl.ADMIN_EMAIL,
+                passwordEncoder.encode("admin1234"),
+                "ADMIN",
+                AuthProvider.LOCAL
+        );
+        admin.setId(2L);
+
+        when(userRepository.findByEmail(AuthServiceImpl.ADMIN_EMAIL)).thenReturn(Optional.of(admin));
+
+        AuthResponse response = authService.loginDemoAdmin();
+        assertNotNull(response.getToken());
+        assertEquals(AuthServiceImpl.ADMIN_EMAIL, jwtService.extractEmail(response.getToken()));
+        assertEquals("ADMIN", response.getUser().getRole());
     }
 
     @Test

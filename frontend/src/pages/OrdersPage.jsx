@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { orderApi } from '../api/orderApi';
+import { useAuth } from '../context/AuthContext';
 import OrderFilters from '../components/orders/OrderFilters';
 import OrderTable from '../components/orders/OrderTable';
 import OrderFormModal from '../components/orders/OrderFormModal';
@@ -10,6 +11,7 @@ import EmptyState from '../components/common/EmptyState';
 import { Plus, RefreshCw, PackagePlus, AlertCircle } from 'lucide-react';
 
 export default function OrdersPage({ showToast, onDataChange }) {
+  const { isAdmin } = useAuth();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -222,7 +224,7 @@ export default function OrdersPage({ showToast, onDataChange }) {
           orders={orders}
           onView={openViewModal}
           onEdit={openEditModal}
-          onDelete={openDeleteModal}
+          onDelete={isAdmin ? openDeleteModal : null}
         />
       ) : (
         <EmptyState

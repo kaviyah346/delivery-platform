@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { vehicleApi } from '../api/vehicleApi';
+import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { VehicleBadge } from '../components/common/Badge';
 import ConfirmDialog from '../components/common/ConfirmDialog';
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react';
 
 export default function FleetPage() {
+  const { isAdmin } = useAuth();
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -230,13 +232,19 @@ export default function FleetPage() {
             </select>
           </div>
 
-          <button
-            onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95 whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            Add Vehicle
-          </button>
+          {isAdmin ? (
+            <button
+              onClick={handleOpenAdd}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95 whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              Add Vehicle
+            </button>
+          ) : (
+            <span className="text-[11px] font-semibold text-ups-text-muted bg-ups-gray-bg px-2.5 py-1.5 rounded-lg border border-ups-gray-border whitespace-nowrap">
+              Fleet Read-Only (Admin edits capacity)
+            </span>
+          )}
         </div>
       </div>
 
@@ -330,34 +338,36 @@ export default function FleetPage() {
                     Orders ({v.currentLoadKg > 0 ? 'Active' : '0'})
                   </button>
 
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => handleToggleMaintenance(v)}
-                      title={v.status === 'MAINTENANCE' ? 'Return to Service' : 'Send to Maintenance'}
-                      className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${
-                        v.status === 'MAINTENANCE' ? 'text-amber-700 bg-amber-100' : 'text-gray-500'
-                      }`}
-                    >
-                      <Wrench className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => handleOpenEdit(v)}
-                      title="Edit Vehicle"
-                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 transition-colors"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        setVehicleToDelete(v);
-                        setDeleteConfirmOpen(true);
-                      }}
-                      title="Delete Vehicle"
-                      className="p-1.5 rounded hover:bg-rose-100 text-rose-500 transition-colors"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  {isAdmin && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        onClick={() => handleToggleMaintenance(v)}
+                        title={v.status === 'MAINTENANCE' ? 'Return to Service' : 'Send to Maintenance'}
+                        className={`p-1.5 rounded hover:bg-gray-200 transition-colors ${
+                          v.status === 'MAINTENANCE' ? 'text-amber-700 bg-amber-100' : 'text-gray-500'
+                        }`}
+                      >
+                        <Wrench className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => handleOpenEdit(v)}
+                        title="Edit Vehicle"
+                        className="p-1.5 rounded hover:bg-gray-200 text-gray-500 transition-colors"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          setVehicleToDelete(v);
+                          setDeleteConfirmOpen(true);
+                        }}
+                        title="Delete Vehicle"
+                        className="p-1.5 rounded hover:bg-rose-100 text-rose-500 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             );

@@ -29,7 +29,7 @@ import {
   Navigation,
 } from 'lucide-react';
 
-export default function RouteModal({ isOpen, onClose, onSave, route, isSaving }) {
+export default function RouteModal({ isOpen, onClose, onSave, route, isSaving, readOnly = false }) {
   const [vehicles, setVehicles] = useState([]);
   const [pendingOrders, setPendingOrders] = useState([]);
   const [orderSearch, setOrderSearch] = useState('');
@@ -1030,21 +1030,32 @@ export default function RouteModal({ isOpen, onClose, onSave, route, isSaving })
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isSaving || isCapacityExceeded}
-            className="px-5 py-2 text-sm font-bold text-ups-brown bg-ups-gold hover:bg-ups-gold-hover rounded-lg shadow-sm transition-all disabled:opacity-50"
-          >
-            {isSaving ? 'Saving...' : route ? 'Update Route' : 'Create Route'}
-          </button>
+        <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-200">
+          {readOnly ? (
+            <span className="text-xs text-ups-text-muted">
+              Map preview mode — Admin role required to save route changes.
+            </span>
+          ) : (
+            <span />
+          )}
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            >
+              {readOnly ? 'Close' : 'Cancel'}
+            </button>
+            {!readOnly && (
+              <button
+                type="submit"
+                disabled={isSaving || isCapacityExceeded}
+                className="px-5 py-2 text-sm font-bold text-ups-brown bg-ups-gold hover:bg-ups-gold-hover rounded-lg shadow-sm transition-all disabled:opacity-50"
+              >
+                {isSaving ? 'Saving...' : route ? 'Update Route' : 'Create Route'}
+              </button>
+            )}
+          </div>
         </div>
       </form>
     </Modal>

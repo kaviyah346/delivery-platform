@@ -43,6 +43,12 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.ok("Signed in as Demo Dispatcher", response));
     }
 
+    @PostMapping("/demo-admin")
+    public ResponseEntity<ApiResponse<AuthResponse>> loginDemoAdmin() {
+        AuthResponse response = authService.loginDemoAdmin();
+        return ResponseEntity.ok(ApiResponse.ok("Signed in as Fleet Admin", response));
+    }
+
     @PostMapping("/google")
     public ResponseEntity<ApiResponse<AuthResponse>> googleLogin(@Valid @RequestBody GoogleAuthRequest request) {
         AuthResponse response = authService.authenticateGoogle(request);

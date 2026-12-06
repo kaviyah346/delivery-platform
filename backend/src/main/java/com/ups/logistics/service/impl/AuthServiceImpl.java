@@ -27,6 +27,7 @@ import java.util.Map;
 public class AuthServiceImpl implements AuthService {
 
     public static final String DEMO_EMAIL = "dispatcher@devcore.com";
+    public static final String ADMIN_EMAIL = "admin@devcore.com";
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -95,6 +96,21 @@ public class AuthServiceImpl implements AuthService {
             return userRepository.save(user);
         });
         return buildAuthResponse(demoUser);
+    }
+
+    @Override
+    public AuthResponse loginDemoAdmin() {
+        User adminUser = userRepository.findByEmail(ADMIN_EMAIL).orElseGet(() -> {
+            User user = new User(
+                    "Fleet Admin",
+                    ADMIN_EMAIL,
+                    passwordEncoder.encode("admin1234"),
+                    "ADMIN",
+                    AuthProvider.LOCAL
+            );
+            return userRepository.save(user);
+        });
+        return buildAuthResponse(adminUser);
     }
 
     @Override

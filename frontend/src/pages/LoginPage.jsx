@@ -19,14 +19,14 @@ const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login, register, loginDemo, loginWithGoogle } = useAuth();
+  const { login, register, loginDemo, loginDemoAdmin, loginWithGoogle } = useAuth();
 
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(null); // 'dispatcher' | 'admin' | null
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -52,16 +52,20 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemoLogin = async () => {
+  const handleDemoLogin = async (roleType = 'dispatcher') => {
     setError('');
-    setDemoLoading(true);
+    setDemoLoading(roleType);
     try {
-      await loginDemo();
+      if (roleType === 'admin') {
+        await loginDemoAdmin();
+      } else {
+        await loginDemo();
+      }
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message || 'Demo sign-in failed. Please try again.');
     } finally {
-      setDemoLoading(false);
+      setDemoLoading(null);
     }
   };
 
@@ -312,25 +316,46 @@ export default function LoginPage() {
               </button>
             )}
 
-            {/* 1-Click Demo Dispatcher Button */}
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              disabled={submitting || demoLoading}
-              className="w-full py-2.5 px-4 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-60"
-            >
-              {demoLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Demo Account Sign-In</span>
-                </>
-              )}
-            </button>
+            {/* Demo Role Quick Sign-In Buttons */}
+            <div className="w-full grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('dispatcher')}
+                disabled={submitting || Boolean(demoLoading)}
+                className="py-2.5 px-3 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors disabled:opacity-60"
+              >
+                {demoLoading === 'dispatcher' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Signing in...</span>
+                  </>
+                ) : (
+                  <>
+                    <User className="w-4 h-4" />
+                    <span>Demo Dispatcher</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('admin')}
+                disabled={submitting || Boolean(demoLoading)}
+                className="py-2.5 px-3 rounded-lg border border-ups-brown bg-amber-50/70 hover:bg-amber-100/80 text-ups-brown font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors disabled:opacity-60"
+              >
+                {demoLoading === 'admin' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Signing in...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Demo Admin</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>

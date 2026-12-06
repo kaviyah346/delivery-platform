@@ -9,6 +9,7 @@ import com.ups.logistics.service.DeliveryRouteService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +41,7 @@ public class RouteController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<RouteResponse>> createRoute(@Valid @RequestBody RouteRequest request) {
         RouteResponse created = routeService.createRoute(request);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -47,6 +49,7 @@ public class RouteController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<RouteResponse>> updateRoute(
             @PathVariable Long id,
             @Valid @RequestBody RouteRequest request) {
@@ -55,6 +58,7 @@ public class RouteController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deleteRoute(@PathVariable Long id) {
         routeService.deleteRoute(id);
         return ResponseEntity.ok(ApiResponse.ok("Route deleted successfully", null));

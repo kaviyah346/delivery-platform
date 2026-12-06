@@ -10,6 +10,7 @@ public interface AuthService {
     AuthResponse register(RegisterRequest request);
     AuthResponse login(LoginRequest request);
     AuthResponse loginDemo();
+    AuthResponse loginDemoAdmin();
     AuthResponse authenticateGoogle(GoogleAuthRequest request);
     UserDto getCurrentUser(String email);
 }

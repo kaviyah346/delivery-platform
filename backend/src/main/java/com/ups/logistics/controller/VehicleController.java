@@ -8,6 +8,7 @@ import com.ups.logistics.service.VehicleService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,6 +37,7 @@ public class VehicleController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Vehicle>> createVehicle(@Valid @RequestBody VehicleRequest request) {
         Vehicle created = vehicleService.createVehicle(request);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -43,6 +45,7 @@ public class VehicleController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Vehicle>> updateVehicle(
             @PathVariable Long id,
             @Valid @RequestBody VehicleRequest request) {
@@ -51,12 +54,14 @@ public class VehicleController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deleteVehicle(@PathVariable Long id) {
         vehicleService.deleteVehicle(id);
         return ResponseEntity.ok(ApiResponse.ok("Vehicle deleted successfully", null));
     }
 
     @PostMapping("/{id}/maintenance")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Vehicle>> toggleMaintenance(@PathVariable Long id) {
         Vehicle updated = vehicleService.toggleMaintenance(id);
         return ResponseEntity.ok(ApiResponse.ok("Vehicle status updated to " + updated.getStatus(), updated));
