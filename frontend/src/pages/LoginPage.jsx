@@ -205,7 +205,7 @@ export default function LoginPage() {
                     minLength={2}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Kaviya H"
+                    placeholder="Enter your full name"
                     className="w-full pl-9 pr-3 py-2.5 text-sm border border-ups-gray-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ups-gold focus:border-ups-gold"
                   />
                 </div>
