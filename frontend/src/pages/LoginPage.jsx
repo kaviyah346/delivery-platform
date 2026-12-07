@@ -113,9 +113,6 @@ export default function LoginPage() {
           <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
             Delivery Route & Vehicle Capacity Management Platform
           </h2>
-          <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-md">
-            Optimize multi-stop transit corridors, enforce strict zero-overload vehicle payload safety, and track shipments in real time.
-          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
@@ -330,10 +327,7 @@ export default function LoginPage() {
                     <span>Signing in...</span>
                   </>
                 ) : (
-                  <>
-                    <User className="w-4 h-4" />
-                    <span>Demo Dispatcher</span>
-                  </>
+                  <span>Demo Dispatcher</span>
                 )}
               </button>
 
@@ -349,10 +343,7 @@ export default function LoginPage() {
                     <span>Signing in...</span>
                   </>
                 ) : (
-                  <>
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Demo Admin</span>
-                  </>
+                  <span>Demo Admin</span>
                 )}
               </button>
             </div>

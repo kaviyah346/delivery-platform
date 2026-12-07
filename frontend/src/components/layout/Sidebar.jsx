@@ -8,10 +8,11 @@ import {
   BarChart3, 
   ChevronRight,
   Boxes,
-  Bot
+  Bot,
+  PanelLeftClose
 } from 'lucide-react';
 
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, onClose, isCollapsed = false, onToggleCollapse }) {
   const navItems = [
     {
       name: 'Dashboard',
@@ -65,21 +66,35 @@ export default function Sidebar({ isOpen, onClose }) {
       <aside className={`
         fixed top-0 bottom-0 left-0 z-50 w-64 bg-ups-brown text-white flex flex-col
         transition-transform duration-300 ease-in-out border-r border-ups-brown-light
-        lg:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        ${isCollapsed ? 'lg:-translate-x-full' : 'lg:translate-x-0'} ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
         {/* Brand Header */}
-        <div className="h-16 flex items-center gap-3 px-5 border-b border-white/10 bg-ups-brown-dark/40">
-          <div className="w-9 h-9 rounded-lg bg-ups-gold flex items-center justify-center text-ups-brown shadow-sm">
-            <Boxes className="w-5 h-5 text-ups-brown" />
+        <div className="h-16 flex items-center justify-between px-4 border-b border-white/10 bg-ups-brown-dark/40">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-ups-gold flex items-center justify-center text-ups-brown shadow-sm">
+              <Boxes className="w-5 h-5 text-ups-brown" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-sm tracking-wide text-white leading-tight">
+                Logistics System
+              </span>
+              <span className="text-[10px] text-ups-gold font-medium uppercase tracking-wider">
+                Route & Capacity Hub
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-sm tracking-wide text-white leading-tight">
-              Logistics System
-            </span>
-            <span className="text-[10px] text-ups-gold font-medium uppercase tracking-wider">
-              Route & Capacity Hub
-            </span>
-          </div>
+
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              title="Hide sidebar (Full screen)"
+              aria-label="Hide sidebar"
+              className="hidden lg:inline-flex p-1.5 rounded-lg text-gray-300 hover:text-ups-gold hover:bg-white/10 transition-colors"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         {/* Navigation Items */}

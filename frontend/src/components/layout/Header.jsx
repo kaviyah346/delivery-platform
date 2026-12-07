@@ -1,8 +1,15 @@
 import React from 'react';
-import { Menu, Plus, LogOut } from 'lucide-react';
+import { Menu, Plus, LogOut, PanelLeftOpen } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
-export default function Header({ onMenuClick, onNewOrderClick, title, subtitle }) {
+export default function Header({
+  onMenuClick,
+  onNewOrderClick,
+  title,
+  subtitle,
+  isSidebarCollapsed = false,
+  onShowSidebar,
+}) {
   const { user, isAdmin, logout } = useAuth();
 
   const getInitials = (name) => {
@@ -15,7 +22,7 @@ export default function Header({ onMenuClick, onNewOrderClick, title, subtitle }
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-ups-gray-border px-4 sm:px-6 py-3.5 shadow-sm">
       <div className="flex items-center justify-between gap-4">
-        {/* Left: Mobile Toggle & Page Title */}
+        {/* Left: Mobile Toggle, Desktop Revert Sidebar Toggle & Page Title */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -25,6 +32,17 @@ export default function Header({ onMenuClick, onNewOrderClick, title, subtitle }
           >
             <Menu className="w-5 h-5" />
           </button>
+          {isSidebarCollapsed && onShowSidebar && (
+            <button
+              type="button"
+              onClick={onShowSidebar}
+              title="Show sidebar"
+              aria-label="Show sidebar"
+              className="hidden lg:inline-flex p-2 rounded-lg border border-ups-gray-border text-ups-brown bg-ups-gray-bg hover:bg-ups-gold/20 transition-colors"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+            </button>
+          )}
           <div>
             <h1 className="text-lg sm:text-xl font-bold text-ups-brown leading-tight">
               {title || 'Dashboard'}
