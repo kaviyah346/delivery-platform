@@ -19,19 +19,18 @@ const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login, register, loginDemo, loginDemoAdmin, loginWithGoogle } = useAuth();
+  const { login, register, loginWithGoogle } = useAuth();
 
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(null); // 'dispatcher' | 'admin' | null
   const [error, setError] = useState('');
 
   useEffect(() => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
-    fetch(`${baseUrl}/auth/demo`, { method: 'OPTIONS' }).catch(() => {});
+    fetch(`${baseUrl}/auth/login`, { method: 'OPTIONS' }).catch(() => {});
   }, []);
 
   const handleSubmit = async (e) => {
@@ -49,23 +48,6 @@ export default function LoginPage() {
       setError(err.message || 'Authentication failed. Please check your credentials.');
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handleDemoLogin = async (roleType = 'dispatcher') => {
-    setError('');
-    setDemoLoading(roleType);
-    try {
-      if (roleType === 'admin') {
-        await loginDemoAdmin();
-      } else {
-        await loginDemo();
-      }
-      navigate('/', { replace: true });
-    } catch (err) {
-      setError(err.message || 'Demo sign-in failed. Please try again.');
-    } finally {
-      setDemoLoading(null);
     }
   };
 
@@ -250,7 +232,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              disabled={submitting || demoLoading}
+              disabled={submitting}
               className="w-full py-2.5 px-4 rounded-lg bg-ups-brown hover:bg-ups-brown-light text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
             >
               {submitting ? (
@@ -298,7 +280,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() =>
                   setError(
-                    'Google Sign-In requires VITE_GOOGLE_CLIENT_ID in Vercel and GOOGLE_CLIENT_ID in Render. Use Demo Dispatcher or Email sign-in meanwhile.'
+                    'Google Sign-In requires VITE_GOOGLE_CLIENT_ID in Vercel and GOOGLE_CLIENT_ID in Render. Please use Email & Password sign-in meanwhile.'
                   )
                 }
                 className="w-full py-2.5 px-4 rounded-lg border border-ups-gray-border bg-white hover:bg-ups-gray-bg text-ups-text-dark font-medium text-sm flex items-center justify-center gap-2.5 transition-colors"
@@ -312,41 +294,6 @@ export default function LoginPage() {
                 <span>Sign in with Google</span>
               </button>
             )}
-
-            {/* Demo Role Quick Sign-In Buttons */}
-            <div className="w-full grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleDemoLogin('dispatcher')}
-                disabled={submitting || Boolean(demoLoading)}
-                className="py-2.5 px-3 rounded-lg bg-ups-gold hover:bg-ups-gold-hover text-ups-brown font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors disabled:opacity-60"
-              >
-                {demoLoading === 'dispatcher' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <span>Demo Dispatcher</span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleDemoLogin('admin')}
-                disabled={submitting || Boolean(demoLoading)}
-                className="py-2.5 px-3 rounded-lg border border-ups-brown bg-amber-50/70 hover:bg-amber-100/80 text-ups-brown font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors disabled:opacity-60"
-              >
-                {demoLoading === 'admin' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <span>Demo Admin</span>
-                )}
-              </button>
-            </div>
           </div>
         </div>
       </div>
